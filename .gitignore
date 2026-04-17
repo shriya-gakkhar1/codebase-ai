@@ -1,0 +1,29 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+
+# Node
+node_modules/
+
+# Env files
+.env
+.env.*
+
+# Data and indexes
+data/repos/
+data/faiss/
+backend/data/repos/
+backend/data/faiss/
+*.faiss
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

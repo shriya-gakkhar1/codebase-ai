@@ -1,0 +1,365 @@
+:root {
+  --bg: #f6f2ea;
+  --panel: #ffffff;
+  --ink: #1f2933;
+  --muted: #6b7280;
+  --accent: #0ea5e9;
+  --accent-strong: #0369a1;
+  --support: #f97316;
+  --border: #e5e7eb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #fff7e8, #f1f5f9 45%, #e9eef5 100%);
+  color: var(--ink);
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+}
+
+.app-shell {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 32px 20px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.app-kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+
+.app-title {
+  margin: 0 0 6px;
+  font-size: 32px;
+}
+
+.app-subtitle {
+  margin: 0;
+  color: var(--muted);
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.repo-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.repo-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.repo-input {
+  flex: 1;
+  min-width: 220px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  font-size: 15px;
+}
+
+.primary-btn,
+.secondary-btn,
+.toggle-btn {
+  border: none;
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.primary-btn {
+  background: var(--accent);
+  color: white;
+  box-shadow: 0 10px 20px rgba(14, 165, 233, 0.25);
+}
+
+.secondary-btn {
+  background: var(--support);
+  color: white;
+  box-shadow: 0 10px 20px rgba(249, 115, 22, 0.2);
+}
+
+.toggle-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--ink);
+}
+
+.toggle-btn.active {
+  background: var(--accent-strong);
+  color: white;
+  border-color: var(--accent-strong);
+}
+
+.primary-btn:disabled,
+.secondary-btn:disabled,
+.toggle-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.repo-status {
+  display: flex;
+  gap: 12px;
+}
+
+.status {
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status.ok {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.status.warn {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status.error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.chat-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.chat-input-row {
+  display: flex;
+  gap: 12px;
+}
+
+.chat-input {
+  flex: 1;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  font-size: 15px;
+}
+
+.chat-history {
+  border-radius: 16px;
+  background: #f8fafc;
+  padding: 16px;
+  max-height: 360px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chat-empty {
+  color: var(--muted);
+  text-align: center;
+  padding: 24px 0;
+}
+
+.chat-row {
+  display: flex;
+}
+
+.chat-row.left {
+  justify-content: flex-start;
+}
+
+.chat-row.right {
+  justify-content: flex-end;
+}
+
+.chat-bubble {
+  max-width: 75%;
+  border-radius: 16px;
+  padding: 12px 14px;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+}
+
+.chat-bubble.user {
+  background: #e0f2fe;
+  color: #0f172a;
+}
+
+.chat-bubble.bot {
+  background: #fff;
+  border: 1px solid var(--border);
+}
+
+.chat-label {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.chat-text {
+  margin: 0;
+}
+
+.chat-pre {
+  margin: 0;
+  font-family: "IBM Plex Mono", "Courier New", monospace;
+  white-space: pre-wrap;
+  font-size: 13px;
+  color: #111827;
+}
+
+
+.structure-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tree-view h3 {
+  margin: 0 0 4px;
+}
+
+.tree-meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.tree-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tree-canvas {
+  max-height: 420px;
+  overflow-y: auto;
+  border-radius: 16px;
+  padding: 12px;
+  border: 1px dashed var(--border);
+  background: #f8fafc;
+}
+
+.tree-node {
+  display: flex;
+  flex-direction: column;
+}
+
+.tree-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: transparent;
+  padding: 8px 12px;
+  border-radius: 10px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.tree-row:hover {
+  background: rgba(15, 23, 42, 0.06);
+  transform: translateX(2px);
+}
+
+.tree-icon {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.tree-row.folder .tree-icon {
+  background: #2563eb;
+}
+
+.tree-row.file .tree-icon {
+  background: #16a34a;
+}
+
+.tree-row.fn .tree-icon {
+  background: #f97316;
+}
+
+.tree-label {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.tree-row.file .tree-label {
+  font-weight: 500;
+}
+
+.tree-row.fn .tree-label {
+  font-weight: 500;
+  color: #1f2937;
+}
+
+.tree-meta {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.tree-children {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.25s ease, opacity 0.25s ease;
+}
+
+.tree-children.open {
+  max-height: 800px;
+  opacity: 1;
+}
+
+@media (max-width: 720px) {
+  .app-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .chat-input-row,
+  .repo-row {
+    flex-direction: column;
+  }
+
+  .chat-bubble {
+    max-width: 100%;
+  }
+}
